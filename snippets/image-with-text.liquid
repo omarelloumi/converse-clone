@@ -1,0 +1,26 @@
+{% if image_position == 'right' %}
+<div class="flex flex-col justify-center items-center h-full w-1/2">
+    <h1 class="text-6xl font-semibold ">{{ title }}</h1>
+    <p class="py-16 px-32 text-center">{{text}}</p>
+    <a href="{{ button_url }}"
+        class="text-2xl font-semibold border border-black p-7 px-10 bg-black text-white transition duration-500 transform hover:bg-white hover:text-black">{{
+        button }}</a>
+</div>
+<div class="w-1/2">
+    <img class="w-full h-full object-cover hover:opacity-50 " src="{{ image | img_url: 'large' }}"
+        alt="{{ title | escape }}">
+</div>
+{% else %}
+<div class="w-1/2">
+    <img class="w-full h-full object-cover hover:opacity-50 " src="{{ image | img_url: 'large' }}"
+        alt="{{ title | escape }}">
+</div>
+<div class="flex flex-col justify-center items-center h-full w-1/2">
+    <h1 class="text-6xl font-semibold ">{{ title }}</h1>
+    <p class="py-16 px-32 text-center">{{text}}</p>
+    <a href="{{ button_url }}"
+        class="text-2xl font-semibold border border-black p-7 px-10 transition duration-500 transform bg-black text-white hover:bg-white hover:text-black">{{
+        button }}</a>
+</div>
+
+{% endif %}

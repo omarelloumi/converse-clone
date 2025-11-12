@@ -1,0 +1,87 @@
+<div class="flex flex-col justify-start items-start w-full my-12">
+  <h1 class="text-6xl font-semibold py-16 ml-10">{{ section.settings.header }}</h1>
+  <div class="w-full flex flex-row justify-start align-stretch h-[90rem]">
+    <div class="w-1/2 h-full hover:opacity-50">
+        <img src="{{ section.settings.image1 | img_url: 'large' }}" alt="" class="w-full h-full object-cover">
+    </div>
+    <div class="w-1/2 h-full">
+      <div class="flex flex-col justify-center items-center w-full h-full">
+        <div class="w-full h-full flex flex-row justify-center">
+          <div class="flex flex-col justify-center items-center">
+            <h1 class="text-6xl text-center font-semibold py-5">{{ section.settings.title }}</h1>
+            <p class="text-4xl text-center  py-5"> {{ section.settings.description}} </p>
+          </div>
+        </div>
+        <div class="w-full h-full flex flex-row justify-center">
+          <div class="h-full w-1/2 relative">
+            <img src="{{ section.settings.product.featured_image | img_url: 'large' }}" alt="" class="w-full h-full object-cover absolute">
+            <div class="w-full h-full flex flex-col justify-between items-start p-10 absolute">
+              <div class="h-14 w-14 hover:h-20 hover:w-20">
+                <div class="w-full h-full">
+                  {% render 'heart-icon' %}
+                </div>
+              </div>
+              <div>
+                <a href="{{ section.settings.product.url}}">
+                  <h1 class="text-4xl font-semibold hover:underline">{{ section.settings.product.title }}</h1>
+                </a>
+                <p class="text-4xl text-center  py-5"> {{ section.settings.product.price | money}} </p>
+              </div>
+            </div>
+          </div>
+          <div class="h-full w-1/2 hover:opacity-50">
+            <img src="{{ section.settings.image2 | img_url: 'large' }}" alt="" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.collage.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "header",
+      "default": "Multimedia collage",
+      "label": "Collage title"
+    },
+    {
+      "type": "image_picker",
+      "id": "image1",
+      "label": "Main image"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Title",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "default": "Description",
+      "label": "Description"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "image_picker",
+      "id": "image2",
+      "label": "Image 2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collage"
+    }
+  ]
+}
+{% endschema %}

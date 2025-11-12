@@ -1,0 +1,60 @@
+<div class="w-full flex flex-row justify-start items-start h-[70rem]">
+      {% render 'image-with-text' ,
+          title: section.settings.title1,
+          image: section.settings.image1,
+          button: section.settings.button1,
+          button_url: section.settings.button_url1,
+          text: section.settings.text1,
+          image_position : section.settings.image_position
+      %}
+</div>
+
+{% schema %}
+{
+  "name": "Image with Text",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title1",
+      "label": "Title 1",
+      "default": "Title 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image1",
+      "label": "Image 1"
+    },
+    {
+      "type": "text",
+      "id": "button1",
+      "label": "Button 1",
+      "default": "Button 1"
+    },
+    {
+      "type": "url",
+      "id": "button_url1",
+      "label": "Button URL 1"
+    },
+    {
+      "type": "text",
+      "id": "text1",
+      "label": "Text",
+      "default": "Text"
+    },
+    {"type": "select",
+      "id": "image_position",
+      "label": "Image Position",
+      "default": "left",
+      "options": [
+        {"value": "left", "label": "Left"},
+        {"value": "right", "label": "Right"}
+      ]
+    }
+    ],
+  "presets" : [
+    {
+      "name": "Image with Text"
+    }
+  ]
+}
+{% endschema %}

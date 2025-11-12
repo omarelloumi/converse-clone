@@ -1,0 +1,53 @@
+<div class="flex flex-row justify-center items-center h-[40rem]">
+    <div class="w-1/2 h-full relative">
+        <img src="{{ section.settings.image1 | img_url: 'medium' }}" alt="" class="w-full h-full absolute object-cover hover:opacity-50">
+        <div class="flex flex-col-reverse absolute justify-start items-center h-full">
+            <a href="{{ section.settings.buton_url }}" class="p-7 my-12 bg-black text-white border transition duration-500 transform hover:bg-white hover:text-black">{{ section.settings.button_text }}</a>
+            <p class="px-24  text-center text-gray-700 text-3xl">{{ section.settings.description }}</p>
+        </div>
+    </div>
+    <div class="w-1/2 h-full">
+        <img src="{{ section.settings.image2 | img_url: 'large' }}" alt="" class="w-full h-full object-cover hover:opacity-50">
+    </div>
+</div>
+
+{% schema %}
+{
+    "name": "Two images with text",
+    "tag": "section",
+    "class": "section",
+    "settings": [
+        {
+            "type": "image_picker",
+            "id": "image1",
+            "label": "Left image"
+        },
+        {
+            "type": "textarea",
+            "id": "description",
+            "default": "Description",
+            "label": "Description"
+        },
+        {
+            "type": "text",
+            "id": "button_text",
+            "label": "Button text"
+        },
+        {
+            "type": "url",
+            "id": "button_url",
+            "label": "Button link"
+        },
+        {
+            "type": "image_picker",
+            "id": "image2",
+            "label": "Right image"
+        }
+    ],
+    "presets": [
+    {
+      "name": "Two images with text"
+    }
+  ]
+}
+{% endschema %}

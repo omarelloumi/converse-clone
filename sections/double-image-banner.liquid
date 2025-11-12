@@ -1,0 +1,81 @@
+<div class="flex flex-col justify-start items-start w-full my-12">
+  <h1 class="text-6xl font-semibold py-16 ml-10">{{ section.settings.header }}</h1>
+
+  <div class="w-full flex flex-row justify-start align-stretch h-[90rem]">
+    {% render 'double-img_item' ,
+    title: section.settings.title1,
+    image: section.settings.image1,
+    button: section.settings.button1,
+    button_url: section.settings.button_url1
+    %}
+    {% render 'double-img_item' ,
+    title: section.settings.title2,
+    image: section.settings.image2,
+    button: section.settings.button2,
+    button_url: section.settings.button_url2
+    %}
+  </div>
+</div>
+
+  {% schema %}
+  {
+    "name": "Double Image Banner",
+    "settings": [
+      {
+        "type": "text",
+        "id": "header",
+        "label": "Header",
+        "default": "Header"
+      },
+      {
+        "type": "text",
+        "id": "title1",
+        "label": "Title 1",
+        "default": "Title 1"
+      },
+      {
+        "type": "image_picker",
+        "id": "image1",
+        "label": "Image 1"
+      },
+      {
+        "type": "text",
+        "id": "button1",
+        "label": "Button 1",
+        "default": "Button 1"
+      },
+      {
+        "type": "url",
+        "id": "button_url1",
+        "label": "Button URL 1"
+      },
+      {
+        "type": "text",
+        "id": "title2",
+        "label": "Title 2",
+        "default": "Title 2"
+      },
+      {
+        "type": "image_picker",
+        "id": "image2",
+        "label": "Image 2"
+      },
+      {
+        "type": "text",
+        "id": "button2",
+        "label": "Button 2",
+        "default": "Button 2"
+      },
+      {
+        "type": "url",
+        "id": "button_url2",
+        "label": "Button URL 2"
+      }
+    ],
+    "presets" : [
+      {
+        "name": "Double Image Banner"
+      }
+    ]
+  }
+  {% endschema %}
